@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIFT Masterclass — Crypto & Web3 for Professionals</title>
+  <meta name="description" content="A live, cohort-based masterclass for professionals who want to understand crypto and Web3 clearly, invest safely, and stop guessing. Hosted by Kevin Follonier." />
+  <meta property="og:title" content="SHIFT Masterclass — Crypto & Web3 for Professionals" />
+  <meta property="og:description" content="Practical, expert-led crypto education. First cohort: September 2026." />
+  <meta property="og:image" content="kevin.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black:   #080808;
+      --charcoal: #111111;
+      --card:    #161616;
+      --border:  #222222;
+      --orange:  #E8380D;
+      --orange-dim: #b52a08;
+      --white:   #F5F5F0;
+      --muted:   #888880;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-condensed: 'Barlow Condensed', sans-serif;
+      --font-body: 'Barlow', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5vw;
+      background: rgba(8,8,8,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 36px;
+      width: auto;
+    }
+
+    .nav-label {
+      font-family: var(--font-condensed);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .nav-label span {
+      color: var(--orange);
+    }
+
+    nav a.nav-cta {
+      font-family: var(--font-condensed);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--orange);
+      padding: 0.55rem 1.4rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    nav a.nav-cta:hover { background: #ff4a1a; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 5vw 8vh;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        #0d0d0d 0%,
+        #1a0a05 40%,
+        #0d0d0d 100%
+      );
+    }
+
+    /* subtle grid lines */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(232,56,13,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,56,13,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    .hero-kevin {
+      position: absolute;
+      bottom: 0;
+      right: 3vw;
+      height: 92%;
+      width: auto;
+      object-fit: contain;
+      object-position: bottom center;
+      opacity: 0.92;
+      filter: contrast(1.05);
+      mask-image: linear-gradient(to left, black 60%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to left, black 60%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-condensed);
+      font-weight: 500;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 7vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+      color: var(--white);
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--orange);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      font-weight: 300;
+      color: #c0bdb8;
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+      line-height: 1.65;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      font-family: var(--font-condensed);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--orange);
+      padding: 1rem 2.4rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.15s;
+      position: relative;
+    }
+    .btn-primary::after {
+      content: ' →';
+    }
+    .btn-primary:hover {
+      background: #ff4a1a;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      font-family: var(--font-condensed);
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--white); border-color: var(--white); }
+
+    .hero-date-badge {
+      position: absolute;
+      top: 50%;
+      right: 5vw;
+      transform: translateY(-50%) translateX(0);
+      z-index: 3;
+      display: none; /* shows on desktop via media query */
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      border: 1px solid var(--border);
+      padding: 1.2rem 1.6rem;
+      background: rgba(8,8,8,0.7);
+      backdrop-filter: blur(8px);
+    }
+
+    .badge-label {
+      font-family: var(--font-condensed);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    .badge-date {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    /* ── TRUST STRIP ── */
+    #trust {
+      position: relative;
+      z-index: 2;
+      background: var(--charcoal);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.4rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-condensed);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .trust-item strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .trust-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+    }
+
+    /* ── SECTION COMMONS ── */
+    section { position: relative; z-index: 1; }
+
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 5vw;
+    }
+
+    .section-pad { padding: 7rem 0; }
+
+    .section-label {
+      font-family: var(--font-condensed);
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--orange);
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── PROBLEM ── */
+    #problem { background: var(--black); }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+
+    .problem-card {
+      background: var(--charcoal);
+      padding: 2.5rem 2rem;
+      position: relative;
+    }
+
+    .problem-card::before {
+      content: attr(data-num);
+      font-family: var(--font-display);
+      font-size: 5rem;
+      color: rgba(232,56,13,0.08);
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      line-height: 1;
+    }
+
+    .problem-card p {
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.55;
+      color: #c0bdb8;
+    }
+
+    .problem-card p strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* ── WHAT IT IS ── */
+    #what {
+      background: var(--charcoal);
+      border-top: 1px solid var(--border);
+    }
+
+    .what-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5vw;
+      align-items: center;
+    }
+
+    .what-body p {
+      font-size: 1.05rem;
+      color: #b0ada8;
+      margin-bottom: 1.2rem;
+    }
+
+    .what-body p strong {
+      color: var(--white);
+    }
+
+    .format-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2rem;
+    }
+
+    .pill {
+      font-family: var(--font-condensed);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--card);
+    }
+
+    .pill.highlight {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .what-stat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .stat-block {
+      background: var(--card);
+      padding: 2rem 2.5rem;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--orange);
+    }
+
+    .stat-desc {
+      font-family: var(--font-condensed);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ── OUTCOMES ── */
+    #outcomes { background: var(--black); }
+
+    .outcomes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+
+    .outcome-item {
+      background: var(--charcoal);
+      padding: 2rem 2rem 2rem 3.5rem;
+      position: relative;
+    }
+
+    .outcome-item::before {
+      content: '→';
+      position: absolute;
+      left: 1.2rem;
+      top: 2.1rem;
+      color: var(--orange);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .outcome-item p {
+      font-size: 0.95rem;
+      color: #b0ada8;
+      line-height: 1.5;
+    }
+
+    .outcome-item p strong {
+      color: var(--white);
+      display: block;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* ── KEVIN ── */
+    #kevin {
+      background: var(--charcoal);
+      border-top: 1px solid var(--border);
+    }
+
+    .kevin-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 5vw;
+      align-items: center;
+    }
+
+    .kevin-photo-wrap {
+      position: relative;
+    }
+
+    .kevin-photo-wrap img {
+      width: 100%;
+      display: block;
+      filter: contrast(1.05) brightness(0.95);
+    }
+
+    .kevin-photo-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40%;
+      background: linear-gradient(to top, var(--charcoal), transparent);
+    }
+
+    .kevin-content h2 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+    }
+
+    .kevin-content .kevin-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 0.95;
+      color: var(--orange);
+      margin-bottom: 1.5rem;
+    }
+
+    .kevin-content p {
+      font-size: 1rem;
+      color: #b0ada8;
+      margin-bottom: 1rem;
+      max-width: 480px;
+    }
+
+    .wsh-logo-wrap {
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .wsh-logo-wrap img {
+      height: 40px;
+      width: auto;
+      opacity: 0.85;
+    }
+
+    .wsh-logo-wrap span {
+      font-family: var(--font-condensed);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── SPEAKERS ── */
+    #speakers {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+    }
+
+    .speakers-banner {
+      width: 100%;
+      margin-top: 2.5rem;
+      display: block;
+      border: 1px solid var(--border);
+    }
+
+    .speakers-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    /* ── PRICING ── */
+    #pricing {
+      background: var(--charcoal);
+      border-top: 1px solid var(--border);
+    }
+
+    .pricing-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+
+    .pricing-card {
+      background: var(--card);
+      padding: 3rem 2.5rem;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      background: #140a06;
+      border-left: 3px solid var(--orange);
+    }
+
+    .pricing-badge {
+      font-family: var(--font-condensed);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--orange);
+      padding: 0.25rem 0.8rem;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-card h3 {
+      font-family: var(--font-condensed);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-price {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--white);
+      margin: 1rem 0;
+    }
+
+    .pricing-price sup {
+      font-family: var(--font-condensed);
+      font-size: 1.5rem;
+      vertical-align: super;
+      color: var(--muted);
+    }
+
+    .pricing-was {
+      font-family: var(--font-condensed);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-includes {
+      list-style: none;
+      margin-bottom: 2.5rem;
+    }
+
+    .pricing-includes li {
+      font-size: 0.9rem;
+      color: #b0ada8;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .pricing-includes li::before {
+      content: '✓';
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .pricing-includes li.excluded {
+      color: var(--muted);
+      opacity: 0.5;
+    }
+    .pricing-includes li.excluded::before {
+      content: '—';
+      color: var(--muted);
+    }
+
+    .seats-note {
+      font-family: var(--font-condensed);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-top: 1rem;
+    }
+
+    /* ── FOR WHO ── */
+    #forwhom {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+    }
+
+    .forwhom-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    .forwhom-col h3 {
+      font-family: var(--font-condensed);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .forwhom-col.yes h3 { color: var(--orange); }
+    .forwhom-col.no h3 { color: var(--muted); }
+
+    .forwhom-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .forwhom-col ul li {
+      font-size: 0.95rem;
+      color: #b0ada8;
+      padding-left: 1.5rem;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .forwhom-col.yes ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+    }
+
+    .forwhom-col.no ul li::before {
+      content: '×';
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+    }
+
+    /* ── FAQ ── */
+    #faq {
+      background: var(--charcoal);
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-list {
+      margin-top: 3rem;
+      border: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1.5rem 2rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      color: var(--white);
+      font-family: var(--font-condensed);
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    .faq-q:hover { background: rgba(232,56,13,0.04); }
+
+    .faq-icon {
+      color: var(--orange);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-a {
+      display: none;
+      padding: 0 2rem 1.5rem;
+      font-size: 0.95rem;
+      color: #b0ada8;
+      line-height: 1.65;
+      max-width: 720px;
+    }
+
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── FINAL CTA ── */
+    #final-cta {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 8rem 5vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #final-cta::before {
+      content: 'SHIFT';
+      font-family: var(--font-display);
+      font-size: 30vw;
+      color: rgba(232,56,13,0.03);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    #final-cta h2 {
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      line-height: 0.95;
+      margin-bottom: 1.5rem;
+    }
+
+    #final-cta p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 3rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer .footer-brand {
+      font-family: var(--font-condensed);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    footer .footer-brand span { color: var(--orange); }
+
+    footer nav a {
+      font-family: var(--font-condensed);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      transition: color 0.2s;
+    }
+
+    footer nav a:hover { color: var(--white); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      max-width: 480px;
+      width: 100%;
+      padding: 3rem 2.5rem;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-close:hover { color: var(--white); }
+
+    .modal h3 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .modal input[type=text],
+    .modal input[type=email] {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .modal input:focus { border-color: var(--orange); }
+
+    .modal .btn-primary {
+      width: 100%;
+      text-align: center;
+      padding: 1rem;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+    }
+
+    .modal .btn-primary::after { content: ' →'; }
+
+    .modal-success {
+      display: none;
+      text-align: center;
+      padding: 2rem 0;
+    }
+
+    .modal-success h4 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--orange);
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-success p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up {
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+    .delay-4 { animation-delay: 0.6s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .what-layout,
+      .kevin-layout,
+      .pricing-layout,
+      .forwhom-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .kevin-layout { gap: 2.5rem; }
+
+      .kevin-photo-wrap {
+        max-width: 340px;
+      }
+
+      .hero-kevin {
+        opacity: 0.25;
+        right: 0;
+        height: 70%;
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
+
+      #hero { padding-bottom: 6vh; }
+
+      .pricing-card.featured {
+        border-left: none;
+        border-top: 3px solid var(--orange);
+      }
+    }
+
+    @media (max-width: 600px) {
+      #trust {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+      .trust-divider { display: none; }
+
+      .forwhom-cols { grid-template-columns: 1fr; gap: 2rem; }
+
+      footer { flex-direction: column; align-items: flex-start; }
+      footer nav a:first-child { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="WSH_Logo.png" alt="When Shift Happens" />
+    <span class="nav-label"><span>[SHIFT]</span> MASTERCLASS</span>
+  </a>
+  <a href="#" class="nav-cta" onclick="openModal(); return false;">Reserve Your Spot</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <img src="kevin.jpg" alt="Kevin Follonier" class="hero-kevin" />
+
+  <div class="hero-content">
+    <div class="hero-eyebrow fade-up">First Cohort — September 2026</div>
+    <h1 class="fade-up delay-1">
+      Crypto &amp;<br/>Web3.<br/>
+      <em>Finally</em><br/>
+      explained.
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      A live, expert-led masterclass for professionals who want to understand the space clearly, invest safely, and stop guessing.
+    </p>
+    <div class="hero-cta-group fade-up delay-3">
+      <a href="#" class="btn-primary" onclick="openModal(); return false;">Reserve Your Spot</a>
+      <a href="#what" class="btn-ghost">Learn more ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div id="trust">
+  <div class="trust-item"><strong>200+</strong> Expert Podcast Episodes</div>
+  <div class="trust-divider"></div>
+  <div class="trust-item"><strong>Live</strong> Sessions with Q&amp;A</div>
+  <div class="trust-divider"></div>
+  <div class="trust-item"><strong>Certificate</strong> of Completion</div>
+  <div class="trust-divider"></div>
+  <div class="trust-item"><strong>First 50</strong> get a free Trezor wallet</div>
+  <div class="trust-divider"></div>
+  <div class="trust-item"><strong>September</strong> 2026 · Limited Seats</div>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-inner section-pad">
+    <div class="section-label">Why this exists</div>
+    <h2>Sound familiar?</h2>
+    <div class="problem-grid">
+      <div class="problem-card" data-num="01">
+        <p><strong>You keep hearing about crypto</strong> but don't know where to start — or who to trust. Everyone has an angle.</p>
+      </div>
+      <div class="problem-card" data-num="02">
+        <p><strong>You've tried reading about it.</strong> It either sounds like a scam or requires a computer science degree to understand.</p>
+      </div>
+      <div class="problem-card" data-num="03">
+        <p><strong>You don't want to miss the opportunity</strong>, but you really don't want to get it wrong. The cost of a mistake feels high.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IT IS -->
+<section id="what">
+  <div class="section-inner section-pad">
+    <div class="what-layout">
+      <div class="what-body">
+        <div class="section-label">What this is</div>
+        <h2>Not a YouTube rabbit hole. Not a Discord full of noise.</h2>
+        <p>
+          SHIFT Masterclass is a <strong>live online course designed for professionals</strong>. You'll join Kevin Follonier and a curated group of industry experts for structured sessions covering everything that actually matters.
+        </p>
+        <p>
+          From buying and storing crypto safely, to understanding market cycles, DeFi, regulation and real-world use cases — this is <strong>structured, practical education</strong> led by people who've spent years inside the space.
+        </p>
+        <p>
+          No hype. No speculation. No noise. Just the clarity you've been looking for.
+        </p>
+        <div class="format-pills">
+          <span class="pill highlight">Live Sessions</span>
+          <span class="pill highlight">Expert Guests</span>
+          <span class="pill">Small Cohort</span>
+          <span class="pill">Q&amp;A Included</span>
+          <span class="pill">Certificate</span>
+          <span class="pill">Recordings Access</span>
+        </div>
+      </div>
+      <div class="what-stat-stack">
+        <div class="stat-block">
+          <div class="stat-num">200+</div>
+          <div class="stat-desc">Conversations with crypto & Web3 leaders</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">Sept</div>
+          <div class="stat-desc">2026 — First cohort intake</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">50</div>
+          <div class="stat-desc">Early-bird seats with free Trezor wallet included</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section id="outcomes">
+  <div class="section-inner section-pad">
+    <div class="section-label">What you'll walk away with</div>
+    <h2>Concrete. Practical.<br/>Immediately useful.</h2>
+    <div class="outcomes-grid">
+      <div class="outcome-item">
+        <p><strong>Understand what Bitcoin, Ethereum and altcoins actually are</strong> — and which distinctions genuinely matter for investors.</p>
+      </div>
+      <div class="outcome-item">
+        <p><strong>Buy, store and protect your crypto safely</strong> — including cold wallets, self-custody, and what to avoid.</p>
+      </div>
+      <div class="outcome-item">
+        <p><strong>Read market cycles with confidence</strong> — bull markets, bear markets, macro drivers and where we are now.</p>
+      </div>
+      <div class="outcome-item">
+        <p><strong>Understand exchanges</strong> — how to evaluate them, use them safely, and what the real risks look like.</p>
+      </div>
+      <div class="outcome-item">
+        <p><strong>Get a working knowledge of DeFi, stablecoins and yield</strong> — without having to trust random influencers.</p>
+      </div>
+      <div class="outcome-item">
+        <p><strong>Understand how global regulation is developing</strong> — and what that means for you and your industry.</p>
+      </div>
+      <div class="outcome-item">
+        <p><strong>Evaluate a crypto project clearly</strong> — know what the red flags look like before you commit capital.</p>
+      </div>
+      <div class="outcome-item">
+        <p><strong>Make more informed, independent decisions</strong> — whether and how to participate in this space, on your own terms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEVIN -->
+<section id="kevin">
+  <div class="section-inner section-pad">
+    <div class="kevin-layout">
+      <div class="kevin-photo-wrap">
+        <img src="kevin.jpg" alt="Kevin Follonier" />
+      </div>
+      <div class="kevin-content">
+        <div class="section-label">Your host</div>
+        <div class="kevin-name">Kevin<br/>Follonier</div>
+        <p>
+          Kevin is the host of <em>When Shift Happens</em> — one of the most respected crypto and Web3 podcasts in the space. Over 200 episodes. Conversations with founders, investors, regulators and builders at the frontier.
+        </p>
+        <p>
+          He's spent years separating signal from noise so you don't have to. SHIFT Masterclass is his way of taking everything he's learned and making it <strong>accessible to professionals who want to understand this space properly</strong>.
+        </p>
+        <p>
+          Not as a speculator. Not as a technologist. As someone who needs to understand it, make smart decisions, and not get burned.
+        </p>
+        <div class="wsh-logo-wrap">
+          <img src="WSH_Logo.png" alt="When Shift Happens" />
+          <span>Host of When Shift Happens</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEAKERS -->
+<section id="speakers">
+  <div class="section-inner section-pad">
+    <div class="section-label">Expert faculty</div>
+    <h2>Learn from people<br/>inside the space.</h2>
+    <p style="color:var(--muted); max-width:560px; margin-top:1rem; font-size:0.95rem;">
+      SHIFT Masterclass brings in expert guests from Kevin's network — founders, investors, traders, regulators and builders — to give you direct access to the people who actually operate in this space.
+    </p>
+    <img src="banner_guests_only.jpg" alt="SHIFT Masterclass Expert Guests" class="speakers-banner" />
+    <p class="speakers-note">Full speaker lineup to be announced. Guest faculty subject to change.</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner section-pad">
+    <div class="section-label">Enrolment</div>
+    <h2>Join the first cohort.<br/>September 2026.</h2>
+    <div class="pricing-layout">
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Early Bird — First 50 Seats</div>
+        <h3>SHIFT Masterclass</h3>
+        <div class="pricing-price"><sup>$</sup>850</div>
+        <div class="pricing-was">Regular price $999</div>
+        <ul class="pricing-includes">
+          <li>All live sessions with Q&amp;A</li>
+          <li>Access to session recordings</li>
+          <li>Expert guest speakers</li>
+          <li>Certificate of completion</li>
+          <li><strong>Free Trezor cold wallet included</strong></li>
+        </ul>
+        <a href="#" class="btn-primary" onclick="openModal(); return false;">Reserve Early Bird Seat</a>
+        <p class="seats-note">⚡ 50 seats only at this price</p>
+      </div>
+      <div class="pricing-card">
+        <div style="height:2rem;"></div>
+        <h3>SHIFT Masterclass</h3>
+        <div class="pricing-price"><sup>$</sup>999</div>
+        <div style="height:1.4rem;"></div>
+        <ul class="pricing-includes">
+          <li>All live sessions with Q&amp;A</li>
+          <li>Access to session recordings</li>
+          <li>Expert guest speakers</li>
+          <li>Certificate of completion</li>
+          <li class="excluded">Trezor cold wallet not included</li>
+        </ul>
+        <a href="#" class="btn-primary" onclick="openModal(); return false;">Enrol at Full Price</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section id="forwhom">
+  <div class="section-inner section-pad">
+    <div class="section-label">Is this right for you?</div>
+    <h2>Be honest with yourself.</h2>
+    <div class="forwhom-cols">
+      <div class="forwhom-col yes">
+        <h3>This is for you if…</h3>
+        <ul>
+          <li>You work in finance, banking, consulting, law, tech or a related field</li>
+          <li>You're crypto-curious but not yet confident — and you want structure, not noise</li>
+          <li>You've already dipped your toes in and want to understand it more rigorously</li>
+          <li>You want practical knowledge, not speculation or get-rich-quick promises</li>
+          <li>You value your time and want to learn from people who've already done the hard work</li>
+          <li>You want to make your own decisions — not rely on tips and influencers</li>
+        </ul>
+      </div>
+      <div class="forwhom-col no">
+        <h3>Probably not for you if…</h3>
+        <ul>
+          <li>You're looking for hot tips, price predictions or trading signals</li>
+          <li>You want a deep technical dive into blockchain architecture and code</li>
+          <li>You're already deeply and actively operating in the space</li>
+          <li>You want entertainment over education</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner section-pad">
+    <div class="section-label">Questions</div>
+    <h2>Frequently asked.</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do I need any prior crypto knowledge?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">No. This is designed for intelligent beginners and curious professionals — not for people already deep in the space. If you understand basic investing concepts, you're ready.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is this live or pre-recorded?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">The sessions are live with Q&A — that's a core part of the value. Recordings will be made available to all enrolled students so you can revisit content after the sessions.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          When exactly is the first cohort?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">The first cohort launches in the first week of September 2026. Exact session dates and times will be confirmed to enrolled students ahead of launch.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Will I get a certificate?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Yes. All students who complete the masterclass receive a SHIFT Masterclass certificate of completion.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What is the Trezor wallet bundle?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Early-bird enrollees (first 50 seats) receive a Trezor hardware wallet included with their enrollment. Trezor is one of the leading self-custody solutions in the market, and hands-on wallet setup is covered in the course — so you'll know exactly how to use it.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is this right for someone in finance or banking?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Yes — this course was built with professionals like you in mind. The framing is practical and commercially aware, not technical or speculative. If you want to understand how this space intersects with traditional finance, investing and regulation, this is for you.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What is your refund policy?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Refund and cancellation terms will be clearly stated at the point of purchase. If you have specific questions before enrolling, reach out directly and we'll be happy to help.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="final-cta">
+  <div class="section-inner">
+    <h2>Stop watching<br/>from the <em style="color:var(--orange)">sidelines.</em></h2>
+    <p>The first cohort is limited. Early-bird pricing ends once the first 50 seats are gone.</p>
+    <a href="#" class="btn-primary" style="font-size:1.1rem; padding:1.1rem 3rem;" onclick="openModal(); return false;">Reserve Your Spot</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand"><span>[SHIFT]</span> MASTERCLASS · A When Shift Happens Company</div>
+  <nav>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms &amp; Conditions</a>
+    <a href="https://whenshifthappens.com" target="_blank">Podcast</a>
+  </nav>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modal-form">
+      <h3>Reserve Your Spot</h3>
+      <p>First 50 enrolments get the early-bird price ($850) and a free Trezor cold wallet. We'll confirm your place within 24 hours.</p>
+      <input type="text" id="fname" placeholder="First name" required />
+      <input type="text" id="lname" placeholder="Last name" />
+      <input type="email" id="email" placeholder="Work email address" required />
+      <input type="text" id="company" placeholder="Company / Role (optional)" />
+      <button class="btn-primary" onclick="submitForm()" style="cursor:pointer;">Reserve My Seat</button>
+    </div>
+    <div class="modal-success" id="modal-success">
+      <h4>You're in.</h4>
+      <p>Thanks — we'll be in touch within 24 hours to confirm your place and next steps. See you in September.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    item.classList.toggle('open');
+  }
+
+  // Modal
+  function openModal() {
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+
+  // Form submit — sends to Kevin's email via mailto fallback
+  // TODO: replace with CRM endpoint when ready
+  function submitForm() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!fname || !email) {
+      alert('Please enter your name and email to continue.');
+      return;
+    }
+    const lname = document.getElementById('lname').value.trim();
+    const company = document.getElementById('company').value.trim();
+
+    const subject = encodeURIComponent('SHIFT Masterclass — New Enrolment Interest');
+    const body = encodeURIComponent(
+      `New enrolment interest:\n\nName: ${fname} ${lname}\nEmail: ${email}\nCompany/Role: ${company || '—'}`
+    );
+
+    // Open mailto as fallback — replace this with fetch() POST to CRM when ready
+    window.location.href = `mailto:YOUR_EMAIL_HERE?subject=${subject}&body=${body}`;
+
+    // Show success state
+    document.getElementById('modal-form').style.display = 'none';
+    document.getElementById('modal-success').style.display = 'block';
+  }
+
+  // Escape key closes modal
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+
+</body>
+</html>
